@@ -1,0 +1,23 @@
+{
+	"data": [
+		{
+			"id": "wf-office-sanitize",
+			"name": "Office Sanitize",
+			"configuration": {
+				"metascan": { "platform_enabled": true },
+				"cdr": { "platform_enabled": true }
+			}
+		},
+		{
+			"id": "wf-multiscan-only",
+			"name": "Multiscan Only",
+			"configuration": {
+				"metascan": { "platform_enabled": true }
+			}
+		},
+		{
+			"id": "",
+			"name": ""
+		}
+	]
+}

@@ -1,0 +1,147 @@
+{
+	"last_sandbox_id": [],
+	"last_start_time": "2026-05-11T17:57:26.029Z",
+	"scan_result_history_length": 1,
+	"votes": {
+		"down": 0,
+		"up": 0
+	},
+	"sandbox": false,
+	"file_id": "bzI2MDUxMUE2eWtuVml6a1U",
+	"data_id": "bzI2MDUxMUE2eWtuVml6a1VVYVJCTmUyak1U_mdaas",
+	"process_info": {
+		"progress_percentage": 100,
+		"result": "Allowed",
+		"blocked_reasons": [],
+		"verdicts": ["No Threat Detected"],
+		"post_processing": {
+			"actions_failed": "",
+			"actions_ran": "",
+			"copy_move_destination": "",
+			"converted_destination": "",
+			"converted_to": ""
+		},
+		"profile": "multiscan",
+		"blocked_reason": ""
+	},
+	"scan_results": {
+		"scan_details": {
+			"AhnLab": {
+				"scan_result_i": 0,
+				"scan_time": 5,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:18:18.614Z"
+			},
+			"Avira": {
+				"scan_result_i": 0,
+				"scan_time": 11,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:21:10.857Z"
+			},
+			"Bitdefender": {
+				"scan_result_i": 0,
+				"scan_time": 2,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:33:19.828Z"
+			},
+			"ClamAV": {
+				"scan_result_i": 0,
+				"scan_time": 8,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:18:16.051Z"
+			},
+			"CMC": {
+				"scan_result_i": 0,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:18:15.684Z"
+			},
+			"Xcitium": {
+				"scan_result_i": 0,
+				"scan_time": 5,
+				"threat_found": "",
+				"def_time": "2026-05-11T15:39:32.078Z"
+			},
+			"IKARUS": {
+				"scan_result_i": 0,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:20:20.524Z"
+			},
+			"K7": {
+				"scan_result_i": 0,
+				"scan_time": 2,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:33:21.173Z"
+			},
+			"Lionic": {
+				"scan_result_i": 0,
+				"scan_time": 3,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:18:55.897Z"
+			},
+			"Quick Heal": {
+				"scan_result_i": 0,
+				"scan_time": 7,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:18:12.609Z"
+			},
+			"RocketCyber": {
+				"scan_result_i": 23,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:20:14.623Z"
+			},
+			"TACHYON": {
+				"scan_result_i": 0,
+				"scan_time": 4,
+				"threat_found": "",
+				"def_time": "2026-05-11T11:21:34.981Z"
+			},
+			"Varist": {
+				"scan_result_i": 0,
+				"scan_time": 18,
+				"threat_found": "",
+				"def_time": "2026-05-11T06:48:53.305Z"
+			},
+			"Webroot SMD": {
+				"scan_result_i": 0,
+				"scan_time": 5,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:18:13.540Z"
+			},
+			"Xvirus Anti-Malware": {
+				"scan_result_i": 0,
+				"scan_time": 7,
+				"threat_found": "",
+				"def_time": "2026-05-11T02:20:10.172Z"
+			}
+		},
+		"scan_all_result_i": 0,
+		"current_av_result_i": 0,
+		"start_time": "2026-05-11T17:57:26.029Z",
+		"total_time": 18,
+		"total_avs": 15,
+		"total_detected_avs": 0,
+		"progress_percentage": 100,
+		"scan_all_result_a": "No Threat Detected",
+		"current_av_result_a": "No Threat Detected"
+	},
+	"file_info": {
+		"file_size": 77492,
+		"upload_timestamp": "2026-05-11T17:57:25.742Z",
+		"md5": "933DA3508CEFD9E495EB90E3E463B2E3",
+		"sha1": "904530557B12780F5F6DA84A67A628B28C53DE71",
+		"sha256": "2FB2D8E2F9D01CDC58C4A28B3CF098592E7C3C2F17E1A5EC53E7031E7EB0EC01",
+		"file_type": "application/pdf",
+		"file_type_category": "P",
+		"file_type_description": "Adobe Portable Document Format",
+		"file_type_extension": "pdf",
+		"display_name": "Unknown Filename"
+	},
+	"share_file": 1,
+	"private_processing": 0,
+	"rest_version": "4",
+	"additional_info": [],
+	"stored": true
+}

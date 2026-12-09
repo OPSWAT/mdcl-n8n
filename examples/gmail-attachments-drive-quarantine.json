@@ -1,0 +1,219 @@
+{
+	"name": "MetaDefender Cloud: scan Gmail attachments, Google Drive or quarantine",
+	"nodes": [
+		{
+			"id": "Setup",
+			"name": "Setup",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-560, -460],
+			"parameters": {
+				"content": "## Scan email attachments: Google Drive or quarantine\n\nEvery new Gmail email with attachments is scanned attachment by attachment with MetaDefender Cloud (multiscanning with 20+ engines and Deep CDR):\n- **Clean**: the sanitized copy is uploaded to Google Drive.\n- **Blocked**: the email gets a quarantine label in Gmail and the security team gets a Microsoft Teams alert with the file name and the scan report link.\n\nFail closed: an attachment MetaDefender Cloud could not decide on (scan failed or timed out) is treated as blocked.\n\n### Setup\n1. **Google OAuth client**: in Google Cloud Console, create a project, enable the Gmail API and the Google Drive API, configure the OAuth consent screen (External, Testing, add yourself as a test user), then create an OAuth client ID of type Web application with the redirect URI `<n8n URL>/rest/oauth2-credential/callback`.\n2. **New Email** and **Label Email**: create a Gmail OAuth2 credential with that client ID and secret. In Gmail, create a `QUARANTINE` label and pick it in **Label Email**.\n3. **Upload to Google Drive**: create a Google Drive OAuth2 credential with the same client, then pick the folder.\n4. **MetaDefender Cloud**: select your MetaDefender Cloud credential (API key from metadefender.com). The workflow `multiscan,sanitize,unarchive` runs Deep CDR.\n5. **Teams webhook**: in Teams, open the channel menu, Workflows, *Post to a channel when a webhook request is received*, and copy the URL into `teamsWebhookUrl` in **Settings**. Anyone with that URL can post to the channel: keep the workflow private.",
+				"width": 500,
+				"height": 900
+			}
+		},
+		{
+			"id": "Demo",
+			"name": "Demo",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [700, -460],
+			"parameters": {
+				"content": "### Demo data\nSend an email with an attachment to the Gmail inbox, then wait up to a minute, or click **Fetch Test Event** on **New Email**.\n- **Clean**: any small text file, or an Office document to show Deep CDR. Expected: the sanitized file appears in the Drive folder.\n- **Blocked**: the EICAR test file from eicar.org in a password-protected zip, since Gmail rejects the plain file. Expected: the email gets the `QUARANTINE` label and the Teams channel gets the alert card with the report link.",
+				"width": 640,
+				"height": 220,
+				"color": 4
+			}
+		},
+		{
+			"id": "New Email",
+			"name": "New Email",
+			"type": "n8n-nodes-base.gmailTrigger",
+			"typeVersion": 1.4,
+			"position": [0, 0],
+			"parameters": {
+				"pollTimes": {
+					"item": [
+						{
+							"mode": "everyMinute"
+						}
+					]
+				},
+				"simple": false,
+				"filters": {
+					"q": "has:attachment",
+					"readStatus": "unread"
+				},
+				"options": {
+					"downloadAttachments": true
+				}
+			}
+		},
+		{
+			"id": "Settings",
+			"name": "Settings",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [220, 0],
+			"parameters": {
+				"includeOtherFields": true,
+				"options": {},
+				"assignments": {
+					"assignments": [
+						{
+							"id": "teamsWebhookUrl",
+							"name": "teamsWebhookUrl",
+							"value": "",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "Split Attachments",
+			"name": "Split Attachments",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [440, 0],
+			"parameters": {
+				"jsCode": "// One item per attachment, in the `data` binary field the MetaDefender Cloud node reads.\nconst out = [];\nfor (const [index, item] of $input.all().entries()) {\n\tfor (const file of Object.values(item.binary ?? {})) {\n\t\tout.push({\n\t\t\tjson: {\n\t\t\t\tmessageId: item.json.id,\n\t\t\t\tsubject: item.json.subject,\n\t\t\t\tfrom: item.json.from?.text ?? item.json.from,\n\t\t\t\tattachment: file.fileName,\n\t\t\t},\n\t\t\tbinary: { data: file },\n\t\t\tpairedItem: { item: index },\n\t\t});\n\t}\n}\nreturn out;"
+			}
+		},
+		{
+			"id": "MetaDefender Cloud",
+			"name": "MetaDefender Cloud",
+			"type": "@opswat/n8n-nodes-metadefender-cloud.metaDefenderCloud",
+			"typeVersion": 1,
+			"position": [660, 0],
+			"onError": "continueRegularOutput",
+			"parameters": {
+				"resource": "file",
+				"binaryPropertyName": "data",
+				"workflow": "multiscan,sanitize,unarchive",
+				"outputMode": "split",
+				"unknownVerdictOutput": "blocked"
+			}
+		},
+		{
+			"id": "Upload to Google Drive",
+			"name": "Upload to Google Drive",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [920, -120],
+			"parameters": {
+				"name": "={{ $binary.data.fileName }}",
+				"driveId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "My Drive"
+				},
+				"folderId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "root",
+					"cachedResultName": "/ (Root folder)"
+				},
+				"inputDataFieldName": "data",
+				"options": {}
+			}
+		},
+		{
+			"id": "Label Email",
+			"name": "Label Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.1,
+			"position": [920, 120],
+			"parameters": {
+				"resource": "message",
+				"operation": "addLabels",
+				"messageId": "={{ $('Split Attachments').item.json.messageId }}",
+				"labelIds": []
+			}
+		},
+		{
+			"id": "Teams Alert",
+			"name": "Teams Alert",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.2,
+			"position": [1140, 120],
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $('Settings').item.json.teamsWebhookUrl }}",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify({\n  type: 'message',\n  attachments: [{\n    contentType: 'application/vnd.microsoft.card.adaptive',\n    contentUrl: null,\n    content: {\n      '$schema': 'http://adaptivecards.io/schemas/adaptive-card.json',\n      type: 'AdaptiveCard',\n      version: '1.4',\n      body: [\n        { type: 'TextBlock', text: '🚨 Malicious email attachment quarantined', weight: 'Bolder', size: 'Medium', color: 'Attention', wrap: true },\n        { type: 'FactSet', facts: [\n          { title: 'File', value: String(($('Split Attachments').item.json.attachment) ?? '').replace(/[\\[\\]]/g, '') },\n          { title: 'Email', value: String(($('Split Attachments').item.json.subject || '(no subject)') ?? '').replace(/[\\[\\]]/g, '') },\n          { title: 'From', value: String(($('Split Attachments').item.json.from || 'unknown') ?? '').replace(/[\\[\\]]/g, '') },\n          { title: 'Verdict', value: ($('MetaDefender Cloud').item.json.metadefender?.verdict || 'unknown') + ' (' + ($('MetaDefender Cloud').item.json.metadefender?.result || 'scan failed') + ')' },\n          { title: 'Blocked reason', value: String(($('MetaDefender Cloud').item.json.metadefender?.blockedReason || 'none') ?? '').replace(/[\\[\\]]/g, '') },\n          { title: 'Engines', value: ($('MetaDefender Cloud').item.json.metadefender?.detectedEngines ?? '-') + ' of ' + ($('MetaDefender Cloud').item.json.metadefender?.totalEngines ?? '-') + ' detected' },\n          { title: 'Error', value: String(($('MetaDefender Cloud').item.json.error || $('MetaDefender Cloud').item.json.metadefender?.error || 'none') ?? '').replace(/[\\[\\]]/g, '') },\n        ] },\n        { type: 'TextBlock', text: 'The email was labeled in Gmail.', wrap: true, isSubtle: true },\n      ],\n      actions: $('MetaDefender Cloud').item.json.metadefender?.reportUrl ? [{ type: 'Action.OpenUrl', title: 'Open scan report', url: $('MetaDefender Cloud').item.json.metadefender.reportUrl }] : [],\n    },\n  }],\n}) }}",
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"New Email": {
+			"main": [
+				[
+					{
+						"node": "Settings",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Settings": {
+			"main": [
+				[
+					{
+						"node": "Split Attachments",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Attachments": {
+			"main": [
+				[
+					{
+						"node": "MetaDefender Cloud",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"MetaDefender Cloud": {
+			"main": [
+				[
+					{
+						"node": "Upload to Google Drive",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Label Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Label Email": {
+			"main": [
+				[
+					{
+						"node": "Teams Alert",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}

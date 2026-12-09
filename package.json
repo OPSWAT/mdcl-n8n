@@ -1,0 +1,75 @@
+{
+	"name": "@opswat/n8n-nodes-metadefender-cloud",
+	"version": "1.0.0",
+	"description": "n8n community node for OPSWAT MetaDefender Cloud",
+	"license": "MIT",
+	"homepage": "https://github.com/OPSWAT/mdcl-n8n#readme",
+	"author": {
+		"name": "OPSWAT Inc.",
+		"email": "github@opswat.com",
+		"url": "https://www.opswat.com/"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"metadefender",
+		"metadefender-cloud",
+		"opswat",
+		"security",
+		"malware-scanning"
+	],
+	"bugs": {
+		"url": "https://github.com/OPSWAT/mdcl-n8n/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OPSWAT/mdcl-n8n.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "jest"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo",
+		"NOTICE"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MetaDefenderCloudApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/MetaDefenderCloud/MetaDefenderCloud.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"@types/jest": "^30.0.0",
+		"eslint": "9.32.0",
+		"jest": "^30.4.1",
+		"nock": "^14.0.15",
+		"prettier": "^3.6.2",
+		"release-it": "^19.0.4",
+		"ts-jest": "^29.4.9",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"engines": {
+		"node": "^18.20.0 || ^20.12.1 || ^22.0.0 || >=24.0.0"
+	}
+}

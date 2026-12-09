@@ -1,0 +1,9 @@
+{
+	"max_upload_file_size": 140,
+	"limit_prevention": 5000,
+	"limit_reputation": 50000,
+	"organization": {
+		"organization_id": 4711,
+		"name": "Mock Organization"
+	}
+}

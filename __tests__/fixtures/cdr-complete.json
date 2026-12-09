@@ -1,0 +1,77 @@
+{
+	"file_id": "bzI2MDUxMS1OdllPMWJlX0E",
+	"data_id": "bzI2MDUxMS1OdllPMWJlX0E3aE5VZU02aGZy",
+	"sanitized": {
+		"result": "Allowed",
+		"progress_percentage": 100,
+		"data_id": "cDI2MDUxMS1OdllPMWJlX0Euc2FuaXRpemVkT1dvZjAzYXJhRQ",
+		"file_path": "https://mock-s3-bucket.amazonaws.com/fake-sanitized-file.pdf?mock-signature=123"
+	},
+	"process_info": {
+		"progress_percentage": 100,
+		"profile": "cdr",
+		"result": "Allowed",
+		"blocked_reason": "",
+		"file_type_skipped_scan": false,
+		"post_processing": {
+			"actions_failed": "",
+			"actions_ran": "Sanitized",
+			"converted_destination": "Unknown Filename",
+			"converted_to": "pdf",
+			"copy_move_destination": "",
+			"sanitization_details": {
+				"details": [
+					{
+						"action": "removed",
+						"count": 2,
+						"object_details": [
+							"8 0 obj: <</Filter/FlateDecode/S 54/Length 93>>",
+							"5 0 obj: <</Linearized 1/L 104710/H [ 903 170 ]/O 9/E 102853/N 2/T 104414>>"
+						],
+						"object_name": "unused object",
+						"object_sha256": [
+							"2fba431f8b543beeda4fd2394a1f6db3cacab595aac12d9c51b40c07f8d85502",
+							"c76bd3e698cbae365d156228eef778ba3da7a9b9cbc4d11d6e848ebcd1a6f49b"
+						]
+					}
+				],
+				"description": "File is sanitized successfully and its structure is validated."
+			}
+		},
+		"verdicts": ["Not Scanned"],
+		"blocked_reasons": []
+	},
+	"scan_results": {
+		"scan_details": {},
+		"scan_all_result_i": 10,
+		"current_av_result_i": 10,
+		"start_time": "2026-05-11T20:47:34.653Z",
+		"total_time": 48,
+		"total_avs": 0,
+		"total_detected_avs": 0,
+		"progress_percentage": 100,
+		"scan_all_result_a": "Not Scanned",
+		"current_av_result_a": "Not Scanned"
+	},
+	"file_info": {
+		"file_size": 104710,
+		"upload_timestamp": "2026-05-11T20:47:34.230Z",
+		"md5": "9333F29BF8ECA48AB374DDCD933E2636",
+		"sha1": "B5A4A9E389A9DA1C440397AA8C1A05BC92917C75",
+		"sha256": "87972104CDF7B85A7A04E23CBF8DD80FDC9C2073FAA23D64132561985F18A6AB",
+		"file_type": "application/pdf",
+		"file_type_category": "P",
+		"file_type_description": "Adobe Portable Document Format",
+		"file_type_extension": "pdf",
+		"display_name": "Unknown Filename"
+	},
+	"share_file": 1,
+	"private_processing": 0,
+	"rest_version": "4",
+	"additional_info": [],
+	"votes": {
+		"up": 0,
+		"down": 0
+	},
+	"stored": true
+}

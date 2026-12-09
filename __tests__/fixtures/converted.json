@@ -1,0 +1,5 @@
+{
+	"sanitizedFilePath": "https://mock-s3-bucket.amazonaws.com/fake-sanitized-file.pdf?mock-signature=123",
+	"file_expired": false,
+	"progress_percentage": 100
+}

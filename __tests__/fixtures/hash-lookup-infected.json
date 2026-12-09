@@ -1,0 +1,162 @@
+{
+	"last_sandbox_id": [],
+	"last_start_time": "2026-06-11T08:20:02.148Z",
+	"malware_family": "eicar",
+	"malware_type": ["unknown"],
+	"scan_result_history_length": 42,
+	"votes": {
+		"down": 0,
+		"up": 0
+	},
+	"threat_name": "Unknown/Eicar!j4j1o4j9",
+	"sandbox": false,
+	"file_id": "bzI2MDYxMUN0TTFfS0NFN0s",
+	"data_id": "bzI2MDYxMUN0TTFfS0NFN0tyODJDTklmUEpD_mdaas",
+	"sanitized": {
+		"result": "Blocked",
+		"progress_percentage": 100,
+		"sha256": "645A05B1D70E81C6D2FA9BE53370FB077E95229676AAE032EA69B536C8A426B0",
+		"data_id": "cHJvZC1tZGMtcGxhdGZvcm0tc2FuaXRpemVkLWZpbGVzLWV1Y2VudHJhbDEyNjA2MTFDdE0xX0tDRTdLX21kYWFzLnNhbml0aXplZElCUzVxcVdvSGs_mdaas",
+		"reason": "Infected"
+	},
+	"process_info": {
+		"progress_percentage": 100,
+		"result": "Blocked",
+		"blocked_reasons": ["EICAR-Test-File", "EICAR_Test_File!Camelot", "Eicar.TestFile"],
+		"verdicts": ["Infected"],
+		"post_pr`ocessing": {
+			"actions_failed": "",
+			"actions_ran": "Sanitized",
+			"copy_move_destination": "",
+			"converted_destination": "virus_sanitized_by_OPSWAT_Metadefender.txt",
+			"converted_to": "txt",
+			"sanitization_details": {
+				"description": "File structure is validated, no sanitization details available.",
+				"details": [],
+				"failure_category": ""
+			}
+		},
+		"profile": "multiscan_sanitize",
+		"blocked_reason": "Infected"
+	},
+	"scan_results": {
+		"scan_details": {
+			"AhnLab": {
+				"scan_result_i": 0,
+				"scan_time": 2,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:15:05.119Z"
+			},
+			"Avira": {
+				"scan_result_i": 0,
+				"scan_time": 3,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:18:12.932Z"
+			},
+			"Bitdefender": {
+				"scan_result_i": 0,
+				"scan_time": 6,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:16:38.469Z"
+			},
+			"ClamAV": {
+				"scan_result_i": 0,
+				"scan_time": 2,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:17:38.292Z"
+			},
+			"CMC": {
+				"scan_result_i": 0,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:16:05.429Z"
+			},
+			"Xcitium": {
+				"scan_result_i": 0,
+				"scan_time": 2,
+				"threat_found": "",
+				"def_time": "2026-06-11T06:12:34.759Z"
+			},
+			"IKARUS": {
+				"scan_result_i": 1,
+				"scan_time": 1,
+				"threat_found": "EICAR-Test-File",
+				"def_time": "2026-06-11T02:15:04.215Z"
+			},
+			"K7": {
+				"scan_result_i": 0,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:16:12.135Z"
+			},
+			"Lionic": {
+				"scan_result_i": 0,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-06-10T08:20:50.120Z"
+			},
+			"Quick Heal": {
+				"scan_result_i": 0,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:17:34.113Z"
+			},
+			"RocketCyber": {
+				"scan_result_i": 23,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:16:10.052Z"
+			},
+			"TACHYON": {
+				"scan_result_i": 0,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-06-11T07:54:50.906Z"
+			},
+			"Varist": {
+				"scan_result_i": 1,
+				"scan_time": 9,
+				"threat_found": "EICAR_Test_File!Camelot",
+				"def_time": "2026-06-10T08:21:14.348Z"
+			},
+			"Webroot SMD": {
+				"scan_result_i": 23,
+				"scan_time": 1,
+				"threat_found": "",
+				"def_time": "2026-06-11T02:16:14.930Z"
+			},
+			"Xvirus Anti-Malware": {
+				"scan_result_i": 1,
+				"scan_time": 1,
+				"threat_found": "Eicar.TestFile",
+				"def_time": "2026-06-11T02:16:37.021Z"
+			}
+		},
+		"scan_all_result_i": 1,
+		"current_av_result_i": 1,
+		"start_time": "2026-06-11T08:19:59.457Z",
+		"total_time": 9,
+		"total_avs": 15,
+		"total_detected_avs": 3,
+		"progress_percentage": 100,
+		"scan_all_result_a": "Infected",
+		"current_av_result_a": "Infected"
+	},
+	"file_info": {
+		"file_size": 88,
+		"upload_timestamp": "2026-06-11T08:19:59.144Z",
+		"md5": "4796BA8E53F9B0B2795EDBAB47093EB8",
+		"sha1": "407FF781EE8EE370CE090FD9F8F52B7BB0443A62",
+		"sha256": "645A05B1D70E81C6D2FA9BE53370FB077E95229676AAE032EA69B536C8A426B0",
+		"file_type": "text/plain",
+		"file_type_category": "T",
+		"file_type_description": "ASCII Text",
+		"file_type_extension": "txt",
+		"display_name": "virus.txt"
+	},
+	"share_file": 1,
+	"private_processing": 0,
+	"rest_version": "4",
+	"additional_info": [],
+	"stored": true
+}

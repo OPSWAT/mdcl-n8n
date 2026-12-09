@@ -1,0 +1,6 @@
+{
+	"error": {
+		"code": 404003,
+		"messages": ["The hash was not found"]
+	}
+}

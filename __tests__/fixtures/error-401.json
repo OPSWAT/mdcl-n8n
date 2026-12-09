@@ -1,0 +1,6 @@
+{
+	"error": {
+		"code": 401000,
+		"messages": ["Authentication has failed"]
+	}
+}

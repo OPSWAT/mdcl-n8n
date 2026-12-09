@@ -1,0 +1,6 @@
+{
+	"error": {
+		"code": 429001,
+		"messages": ["Your request has been throttled, maximum requests per minute"]
+	}
+}

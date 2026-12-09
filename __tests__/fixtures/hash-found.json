@@ -1,0 +1,274 @@
+{
+	"last_sandbox_id": [],
+	"malware_type": ["trojan", "backdoor", "agent"],
+	"votes": {
+		"down": 0,
+		"up": 0
+	},
+	"last_start_time": "2026-03-17T01:03:35.574Z",
+	"malware_family": "msil",
+	"scan_result_history_length": 1,
+	"threat_name": "Trojan/Msil!sNZZSCYe",
+	"sandbox": false,
+	"file_id": "bzI2MDMxN1N4NWlGQUFpeks",
+	"data_id": "bzI2MDMxN1N4NWlGQUFpektfN19LdlRfbkI0_mdaas",
+	"sanitized": {
+		"result": "Error",
+		"reason": "Unsupported file type",
+		"progress_percentage": 100
+	},
+	"process_info": {
+		"result": "Blocked",
+		"blocked_reasons": [
+			"Trojan/Win.Agent",
+			"Trojan[Backdoor]/MSIL.AsyncRAT",
+			"HEUR/AGEN.1365975",
+			"Trojan.GenericKDZ.102657",
+			"W32.Malware.454164FC",
+			"Win.Packed.Razy-9807129-0",
+			"Trojan_MSIL_AsyncRAT_S_MTB",
+			"Malware_-10",
+			"Trojan.GenericKDZ.102657 (B)",
+			"a variant of MSIL/AsyncRAT.A trojan",
+			"Trojan.MSIL.Agent.gen.nuzp",
+			"Backdoor/MSIL.DcRat.a",
+			"Backdoor.Agent",
+			"Trojan ( 700000201 )",
+			"W32/VenomRAT!5237DCB1E6EC",
+			"Trojan.GenericFC.S30154362",
+			"Confidence_96",
+			"Malware",
+			"Troj/VenomRat-A",
+			"W32/Trojan.IML.gen!Eldorado",
+			"Trojan.Win32.MSIL_Heur.B",
+			"Malware_51.1",
+			"Win/malicious_97"
+		],
+		"verdicts": ["Infected"],
+		"post_processing": {
+			"actions_failed": "",
+			"actions_ran": "",
+			"copy_move_destination": "",
+			"converted_destination": "",
+			"converted_to": "",
+			"sanitization_details": {
+				"description": "",
+				"details": "",
+				"failure_category": ""
+			}
+		},
+		"progress_percentage": 100,
+		"profile": "multiscan_sanitize",
+		"blocked_reason": "Infected"
+	},
+	"scan_results": {
+		"scan_details": {
+			"AhnLab": {
+				"scan_result_i": 1,
+				"scan_time": 21,
+				"threat_found": "Trojan/Win.Agent",
+				"def_time": "2026-03-16T08:52:28.749Z"
+			},
+			"Antiy": {
+				"scan_result_i": 1,
+				"scan_time": 6,
+				"threat_found": "Trojan[Backdoor]/MSIL.AsyncRAT",
+				"def_time": "2026-03-12T10:12:03.321Z"
+			},
+			"Avira": {
+				"scan_result_i": 1,
+				"scan_time": 12,
+				"threat_found": "HEUR/AGEN.1365975",
+				"def_time": "2026-03-16T17:12:50.181Z"
+			},
+			"Bitdefender": {
+				"scan_result_i": 1,
+				"scan_time": 4,
+				"threat_found": "Trojan.GenericKDZ.102657",
+				"def_time": "2026-03-16T08:04:42.184Z"
+			},
+			"Bkav Pro": {
+				"scan_result_i": 1,
+				"scan_time": 250,
+				"threat_found": "W32.Malware.454164FC",
+				"def_time": "2026-03-13T18:28:05.330Z"
+			},
+			"ClamAV": {
+				"scan_result_i": 1,
+				"scan_time": 263,
+				"threat_found": "Win.Packed.Razy-9807129-0",
+				"def_time": "2026-03-17T00:17:46.883Z"
+			},
+			"CMC": {
+				"scan_result_i": 1,
+				"scan_time": 1,
+				"threat_found": "Trojan_MSIL_AsyncRAT_S_MTB",
+				"def_time": "2026-03-16T11:52:10.744Z"
+			},
+			"Xcitium": {
+				"scan_result_i": 0,
+				"scan_time": 30,
+				"threat_found": "",
+				"def_time": "2026-03-16T17:58:02.433Z"
+			},
+			"Aurora": {
+				"scan_result_i": 1,
+				"scan_time": 26,
+				"threat_found": "Malware_-10",
+				"def_time": "2026-03-16T00:58:09.487Z"
+			},
+			"Emsisoft": {
+				"scan_result_i": 1,
+				"scan_time": 15,
+				"threat_found": "Trojan.GenericKDZ.102657 (B)",
+				"def_time": "2026-03-16T13:47:00.515Z"
+			},
+			"ESET": {
+				"scan_result_i": 1,
+				"scan_time": 13,
+				"threat_found": "a variant of MSIL/AsyncRAT.A trojan",
+				"def_time": "2026-03-15T07:32:35.584Z"
+			},
+			"Filseclab": {
+				"scan_result_i": 1,
+				"scan_time": 176,
+				"threat_found": "Trojan.MSIL.Agent.gen.nuzp",
+				"def_time": "2026-03-12T10:11:49.425Z"
+			},
+			"Huorong": {
+				"scan_result_i": 1,
+				"scan_time": 45,
+				"threat_found": "Backdoor/MSIL.DcRat.a",
+				"def_time": "2026-03-16T03:02:56.253Z"
+			},
+			"IKARUS": {
+				"scan_result_i": 1,
+				"scan_time": 2,
+				"threat_found": "Backdoor.Agent",
+				"def_time": "2026-03-16T09:27:35.051Z"
+			},
+			"K7": {
+				"scan_result_i": 1,
+				"scan_time": 3,
+				"threat_found": "Trojan ( 700000201 )",
+				"def_time": "2026-03-16T11:52:16.019Z"
+			},
+			"Lionic": {
+				"scan_result_i": 0,
+				"scan_time": 17,
+				"threat_found": "",
+				"def_time": "2026-03-17T00:14:22.871Z"
+			},
+			"Trellix": {
+				"scan_result_i": 1,
+				"scan_time": 208,
+				"threat_found": "W32/VenomRAT!5237DCB1E6EC",
+				"def_time": "2026-03-16T13:23:29.974Z"
+			},
+			"Quick Heal": {
+				"scan_result_i": 1,
+				"scan_time": 8,
+				"threat_found": "Trojan.GenericFC.S30154362",
+				"def_time": "2026-03-16T13:22:23.080Z"
+			},
+			"RocketCyber": {
+				"scan_result_i": 1,
+				"scan_time": 248,
+				"threat_found": "Confidence_96",
+				"def_time": "2026-03-16T11:37:48.362Z"
+			},
+			"Scrutiny": {
+				"scan_result_i": 1,
+				"scan_time": 76,
+				"threat_found": "Malware",
+				"def_time": "2026-03-15T18:24:30.604Z"
+			},
+			"Sophos": {
+				"scan_result_i": 1,
+				"scan_time": 37,
+				"threat_found": "Troj/VenomRat-A",
+				"def_time": "2026-03-16T00:58:12.318Z"
+			},
+			"TACHYON": {
+				"scan_result_i": 0,
+				"scan_time": 2,
+				"threat_found": "",
+				"def_time": "2026-03-16T00:14:04.309Z"
+			},
+			"Varist": {
+				"scan_result_i": 1,
+				"scan_time": 18,
+				"threat_found": "W32/Trojan.IML.gen!Eldorado",
+				"def_time": "2026-03-16T12:05:03.602Z"
+			},
+			"Webroot SMD": {
+				"scan_result_i": 1,
+				"scan_time": 7,
+				"threat_found": "Malware_51.1",
+				"def_time": "2026-03-15T07:32:43.627Z"
+			},
+			"Xvirus Anti-Malware": {
+				"scan_result_i": 0,
+				"scan_time": 34,
+				"threat_found": "",
+				"def_time": "2026-03-16T00:15:36.281Z"
+			},
+			"Zillya!": {
+				"scan_result_i": 0,
+				"scan_time": 9,
+				"threat_found": "",
+				"def_time": "2026-03-16T07:31:51.144Z"
+			},
+			"Systweak": {
+				"scan_result_i": 0,
+				"scan_time": 1219,
+				"threat_found": "",
+				"def_time": "2026-03-12T10:11:43.960Z"
+			},
+			"OPSWAT Predictive Alin AI": {
+				"scan_result_i": 1,
+				"scan_time": 11,
+				"threat_found": "Win/malicious_97",
+				"def_time": "2026-03-16T03:29:19.038Z"
+			},
+			"Vir.IT eXplorer": {
+				"scan_result_i": 1,
+				"scan_time": 77,
+				"threat_found": "Trojan.Win32.MSIL_Heur.B",
+				"def_time": "2026-03-14T04:01:27.875Z"
+			},
+			"Vir.IT ML": {
+				"scan_result_i": 0,
+				"scan_time": 29,
+				"threat_found": "",
+				"def_time": "2026-03-12T10:15:03.568Z"
+			}
+		},
+		"scan_all_result_i": 1,
+		"current_av_result_i": 1,
+		"start_time": "2026-03-17T01:03:35.574Z",
+		"total_time": 1219,
+		"total_avs": 30,
+		"total_detected_avs": 23,
+		"progress_percentage": 100,
+		"scan_all_result_a": "Infected",
+		"current_av_result_a": "Infected"
+	},
+	"file_info": {
+		"file_size": 381440,
+		"upload_timestamp": "2026-03-17T01:03:34.371Z",
+		"md5": "5237DCB1E6ECEF53C17472B3832AB465",
+		"sha1": "7B84A29B91E761A7A36196078E2896FEC884FD83",
+		"sha256": "D6D876C7327482A6293FB5014393ACE99E14AA7E0638BBDA9FC602D35B8A72C9",
+		"file_type": "application/x-dosexec",
+		"file_type_category": "E",
+		"file_type_description": "Executable File",
+		"file_type_extension": "exe",
+		"display_name": "d6d876c7327482a6293fb5014393ace99e14aa7e0638bbda9fc602d35b8a72c9.exe"
+	},
+	"share_file": 1,
+	"private_processing": 0,
+	"rest_version": "4",
+	"additional_info": ["peinfo"],
+	"stored": true
+}

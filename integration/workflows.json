@@ -1,0 +1,402 @@
+[
+	{
+		"id": "deep-cdr",
+		"name": "deep-cdr",
+		"active": false,
+		"nodes": [
+			{
+				"id": "t",
+				"name": "Start",
+				"type": "n8n-nodes-base.manualTrigger",
+				"typeVersion": 1,
+				"position": [0, 0],
+				"parameters": {}
+			},
+			{
+				"id": "s",
+				"name": "Text",
+				"type": "n8n-nodes-base.set",
+				"typeVersion": 3.4,
+				"position": [200, 0],
+				"parameters": {
+					"assignments": {
+						"assignments": [
+							{
+								"id": "a",
+								"name": "text",
+								"value": "integration test file",
+								"type": "string"
+							}
+						]
+					},
+					"options": {}
+				}
+			},
+			{
+				"id": "c",
+				"name": "To File",
+				"type": "n8n-nodes-base.convertToFile",
+				"typeVersion": 1.1,
+				"position": [400, 0],
+				"parameters": {
+					"operation": "toText",
+					"sourceProperty": "text",
+					"options": {
+						"fileName": "sample.txt"
+					}
+				}
+			},
+			{
+				"id": "m",
+				"name": "MetaDefender Cloud",
+				"type": "CUSTOM.metaDefenderCloud",
+				"typeVersion": 1,
+				"position": [600, 0],
+				"parameters": {
+					"resource": "file",
+					"workflow": "multiscan,sanitize,unarchive"
+				},
+				"credentials": {
+					"metaDefenderCloudApi": {
+						"id": "mdc-good",
+						"name": "mdc-good"
+					}
+				}
+			}
+		],
+		"connections": {
+			"Start": {
+				"main": [
+					[
+						{
+							"node": "Text",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			},
+			"Text": {
+				"main": [
+					[
+						{
+							"node": "To File",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			},
+			"To File": {
+				"main": [
+					[
+						{
+							"node": "MetaDefender Cloud",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			}
+		},
+		"settings": {
+			"executionOrder": "v1"
+		}
+	},
+	{
+		"id": "file-scan",
+		"name": "file-scan",
+		"active": false,
+		"nodes": [
+			{
+				"id": "t",
+				"name": "Start",
+				"type": "n8n-nodes-base.manualTrigger",
+				"typeVersion": 1,
+				"position": [0, 0],
+				"parameters": {}
+			},
+			{
+				"id": "s",
+				"name": "Text",
+				"type": "n8n-nodes-base.set",
+				"typeVersion": 3.4,
+				"position": [200, 0],
+				"parameters": {
+					"assignments": {
+						"assignments": [
+							{
+								"id": "a",
+								"name": "text",
+								"value": "integration test file",
+								"type": "string"
+							}
+						]
+					},
+					"options": {}
+				}
+			},
+			{
+				"id": "c",
+				"name": "To File",
+				"type": "n8n-nodes-base.convertToFile",
+				"typeVersion": 1.1,
+				"position": [400, 0],
+				"parameters": {
+					"operation": "toText",
+					"sourceProperty": "text",
+					"options": {
+						"fileName": "sample.txt"
+					}
+				}
+			},
+			{
+				"id": "m",
+				"name": "MetaDefender Cloud",
+				"type": "CUSTOM.metaDefenderCloud",
+				"typeVersion": 1,
+				"position": [600, 0],
+				"parameters": {
+					"resource": "file",
+					"workflow": "multiscan"
+				},
+				"credentials": {
+					"metaDefenderCloudApi": {
+						"id": "mdc-good",
+						"name": "mdc-good"
+					}
+				}
+			}
+		],
+		"connections": {
+			"Start": {
+				"main": [
+					[
+						{
+							"node": "Text",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			},
+			"Text": {
+				"main": [
+					[
+						{
+							"node": "To File",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			},
+			"To File": {
+				"main": [
+					[
+						{
+							"node": "MetaDefender Cloud",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			}
+		},
+		"settings": {
+			"executionOrder": "v1"
+		}
+	},
+	{
+		"id": "hash-found",
+		"name": "hash-found",
+		"active": false,
+		"nodes": [
+			{
+				"id": "t",
+				"name": "Start",
+				"type": "n8n-nodes-base.manualTrigger",
+				"typeVersion": 1,
+				"position": [0, 0],
+				"parameters": {}
+			},
+			{
+				"id": "m",
+				"name": "MetaDefender Cloud",
+				"type": "CUSTOM.metaDefenderCloud",
+				"typeVersion": 1,
+				"position": [600, 0],
+				"parameters": {
+					"resource": "hash",
+					"hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+				},
+				"credentials": {
+					"metaDefenderCloudApi": {
+						"id": "mdc-good",
+						"name": "mdc-good"
+					}
+				}
+			}
+		],
+		"connections": {
+			"Start": {
+				"main": [
+					[
+						{
+							"node": "MetaDefender Cloud",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			}
+		},
+		"settings": {
+			"executionOrder": "v1"
+		}
+	},
+	{
+		"id": "hash-not-found",
+		"name": "hash-not-found",
+		"active": false,
+		"nodes": [
+			{
+				"id": "t",
+				"name": "Start",
+				"type": "n8n-nodes-base.manualTrigger",
+				"typeVersion": 1,
+				"position": [0, 0],
+				"parameters": {}
+			},
+			{
+				"id": "m",
+				"name": "MetaDefender Cloud",
+				"type": "CUSTOM.metaDefenderCloud",
+				"typeVersion": 1,
+				"position": [600, 0],
+				"parameters": {
+					"resource": "hash",
+					"hash": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+				},
+				"credentials": {
+					"metaDefenderCloudApi": {
+						"id": "mdc-good",
+						"name": "mdc-good"
+					}
+				}
+			}
+		],
+		"connections": {
+			"Start": {
+				"main": [
+					[
+						{
+							"node": "MetaDefender Cloud",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			}
+		},
+		"settings": {
+			"executionOrder": "v1"
+		}
+	},
+	{
+		"id": "invalid-api-key",
+		"name": "invalid-api-key",
+		"active": false,
+		"nodes": [
+			{
+				"id": "t",
+				"name": "Start",
+				"type": "n8n-nodes-base.manualTrigger",
+				"typeVersion": 1,
+				"position": [0, 0],
+				"parameters": {}
+			},
+			{
+				"id": "m",
+				"name": "MetaDefender Cloud",
+				"type": "CUSTOM.metaDefenderCloud",
+				"typeVersion": 1,
+				"position": [600, 0],
+				"parameters": {
+					"resource": "hash",
+					"hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+				},
+				"credentials": {
+					"metaDefenderCloudApi": {
+						"id": "mdc-bad",
+						"name": "mdc-bad"
+					}
+				}
+			}
+		],
+		"connections": {
+			"Start": {
+				"main": [
+					[
+						{
+							"node": "MetaDefender Cloud",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			}
+		},
+		"settings": {
+			"executionOrder": "v1"
+		}
+	},
+	{
+		"id": "rate-limit-retry",
+		"name": "rate-limit-retry",
+		"active": false,
+		"nodes": [
+			{
+				"id": "t",
+				"name": "Start",
+				"type": "n8n-nodes-base.manualTrigger",
+				"typeVersion": 1,
+				"position": [0, 0],
+				"parameters": {}
+			},
+			{
+				"id": "m",
+				"name": "MetaDefender Cloud",
+				"type": "CUSTOM.metaDefenderCloud",
+				"typeVersion": 1,
+				"position": [600, 0],
+				"parameters": {
+					"resource": "hash",
+					"hash": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+				},
+				"credentials": {
+					"metaDefenderCloudApi": {
+						"id": "mdc-good",
+						"name": "mdc-good"
+					}
+				}
+			}
+		],
+		"connections": {
+			"Start": {
+				"main": [
+					[
+						{
+							"node": "MetaDefender Cloud",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			}
+		},
+		"settings": {
+			"executionOrder": "v1"
+		}
+	}
+]

@@ -1,0 +1,5 @@
+{
+	"max_upload_file_size": 140,
+	"limit_prevention": 10,
+	"limit_reputation": 100
+}

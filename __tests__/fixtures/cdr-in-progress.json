@@ -1,0 +1,46 @@
+{
+	"file_id": "bzI2MDUxMS1OdllPMWJlX0E",
+	"data_id": "bzI2MDUxMS1OdllPMWJlX0E3aE5VZU02aGZy",
+	"sanitized": {
+		"result": "Processing"
+	},
+	"process_info": {
+		"progress_percentage": 95,
+		"profile": "cdr",
+		"file_type_skipped_scan": false,
+		"post_processing": {}
+	},
+	"scan_results": {
+		"scan_details": {},
+		"scan_all_result_i": 255,
+		"current_av_result_i": 255,
+		"start_time": "2026-05-11T20:47:34.653Z",
+		"total_time": -1,
+		"total_avs": 0,
+		"total_detected_avs": 0,
+		"progress_percentage": 95,
+		"scan_all_result_a": "In Progress",
+		"current_av_result_a": "In Progress"
+	},
+	"file_info": {
+		"file_size": 104710,
+		"upload_timestamp": "2026-05-11T20:47:34.230Z",
+		"md5": "9333F29BF8ECA48AB374DDCD933E2636",
+		"sha1": "B5A4A9E389A9DA1C440397AA8C1A05BC92917C75",
+		"sha256": "87972104CDF7B85A7A04E23CBF8DD80FDC9C2073FAA23D64132561985F18A6AB",
+		"file_type": "application/pdf",
+		"file_type_category": "P",
+		"file_type_description": "Adobe Portable Document Format",
+		"file_type_extension": "pdf",
+		"display_name": "Unknown Filename"
+	},
+	"share_file": 1,
+	"private_processing": 0,
+	"rest_version": "4",
+	"additional_info": [0],
+	"votes": {
+		"up": 0,
+		"down": 0
+	},
+	"stored": true
+}
