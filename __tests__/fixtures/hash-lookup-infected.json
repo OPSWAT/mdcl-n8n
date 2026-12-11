@@ -10,13 +10,13 @@
 	},
 	"threat_name": "Unknown/Eicar!j4j1o4j9",
 	"sandbox": false,
-	"file_id": "bzI2MDYxMUN0TTFfS0NFN0s",
-	"data_id": "bzI2MDYxMUN0TTFfS0NFN0tyODJDTklmUEpD_mdaas",
+	"file_id": "mock-infected-file-id",
+	"data_id": "mock-infected-data-id_mdaas",
 	"sanitized": {
 		"result": "Blocked",
 		"progress_percentage": 100,
 		"sha256": "645A05B1D70E81C6D2FA9BE53370FB077E95229676AAE032EA69B536C8A426B0",
-		"data_id": "cHJvZC1tZGMtcGxhdGZvcm0tc2FuaXRpemVkLWZpbGVzLWV1Y2VudHJhbDEyNjA2MTFDdE0xX0tDRTdLX21kYWFzLnNhbml0aXplZElCUzVxcVdvSGs_mdaas",
+		"data_id": "mock-infected-sanitized-data-id_mdaas",
 		"reason": "Infected"
 	},
 	"process_info": {

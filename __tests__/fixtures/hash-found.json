@@ -10,8 +10,8 @@
 	"scan_result_history_length": 1,
 	"threat_name": "Trojan/Msil!sNZZSCYe",
 	"sandbox": false,
-	"file_id": "bzI2MDMxN1N4NWlGQUFpeks",
-	"data_id": "bzI2MDMxN1N4NWlGQUFpektfN19LdlRfbkI0_mdaas",
+	"file_id": "mock-hash-file-id",
+	"data_id": "mock-hash-data-id_mdaas",
 	"sanitized": {
 		"result": "Error",
 		"reason": "Unsupported file type",

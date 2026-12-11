@@ -1,10 +1,10 @@
 {
-	"file_id": "bzI2MDUxMS1OdllPMWJlX0E",
-	"data_id": "bzI2MDUxMS1OdllPMWJlX0E3aE5VZU02aGZy",
+	"file_id": "mock-cdr-file-id",
+	"data_id": "mock-cdr-data-id",
 	"sanitized": {
 		"result": "Allowed",
 		"progress_percentage": 100,
-		"data_id": "cDI2MDUxMS1OdllPMWJlX0Euc2FuaXRpemVkT1dvZjAzYXJhRQ",
+		"data_id": "mock-cdr-sanitized-data-id",
 		"file_path": "https://mock-s3-bucket.amazonaws.com/fake-sanitized-file.pdf?mock-signature=123"
 	},
 	"process_info": {
